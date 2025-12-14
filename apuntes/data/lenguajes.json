@@ -1,0 +1,5 @@
+[
+  { "nombre": "Python", "ruta": "pages/python/index.html" },
+  { "nombre": "JavaScript", "ruta": "pages/javascript/index.html" },
+  { "nombre": "C++", "ruta": "pages/cpp/index.html" }
+]

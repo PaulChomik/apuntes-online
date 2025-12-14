@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operaciones básicas en Python</title>
+
+  <!-- Bootstrap y estilos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+
+  <script src="../../../js/include.js"></script>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+  <!-- ===== BOTÓN PARA MÓVIL ===== -->
+  <button class="btn btn-outline-light d-md-none toggle-sidebar" 
+          type="button" aria-label="Mostrar menú">
+    ☰ Temas
+  </button>
+
+  <!-- ===== LAYOUT GENERAL ===== -->
+  <div class="container-fluid">
+    <div class="row flex-nowrap">
+      
+      <!-- ===== SIDEBAR ===== -->
+      <div class="col-auto col-md-3 col-lg-2 px-sm-2 px-0 sidebar-custom" id="sidebar">
+        <div class="d-flex flex-column align-items-start px-3 pt-3 text-white min-vh-100">
+          <h5 class="text-info mb-3">Temas de Python</h5>
+          <ul id="sidebar-temas" class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-start">
+            <!-- Se llena dinámicamente -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- ===== CONTENIDO PRINCIPAL ===== -->
+      <div class="col py-3" id="contenido">
+        <div class="container">
+          <h1 class="mb-4 text-center">Bucles en Python</h1>
+
+          <p class="intro">
+            Hay dos tipos principales de bucles en Python: el bucle <code>for</code> y el bucle <code>while</code>.
+            El bucle <code>for</code> se utiliza para iterar sobre una secuencia (como una lista, una tupla o una cadena).
+            Mientras que el bucle <code>while</code> itera mientras se cumpla una condicion.
+          </p>
+
+
+          <h2 class="subtitulo">Bucles <code>while</code>:</h2>
+
+          <p class="intro">
+            Este bucle sigue corriendo mientras se cumpla una condicion, por lo general se usa con un contador,
+            el contador es una variable que se modifica en cada iteración del bucle.
+          </p>
+
+          <div class="codeBox">
+contador = 0
+<code style="display: inline;">while</code> contador &lt; 5:
+    print("Contador:", contador)
+    contador += 1  <code style="display: inline; color: green;"># Incrementa el contador en 1</code>
+          </div>
+
+          <div class="consoleBox">
+contador: 0
+contador: 1
+contador: 2
+contador: 3
+contador: 4
+          </div>
+
+          <p class="intro">
+Hay que tener cuidado de que el condicional dentro del while, sea eventualmente falso, de lo contrario el bucle se ejecutará indefinidamente.
+El bucle consumira recursos ahun despues de que querramos que se detenga.
+Imaginemos que declaro la variable contador = 0, pero dentro del bucle olvido incrementar el contador, ese bucle se ejecutará continuamente,hasta que algo lo detenga.
+          </p>
+          <div class="codeBox">
+
+<code style="display: inline;">while</code> contador &lt; 5:
+    print("Contador:", contador)
+    contador =1  <code style="display: inline; color: green;"># Error de incremeto</code>
+          </div>
+
+          <div class="consoleBox">
+contador: 1
+contador: 1
+contador: 1
+contador: 1
+contador: 1
+contador: 1
+...
+          </div>
+
+
+
+        </div>
+
+<div class="container">
+
+          <h2 class="subtitulo">Bucles <code>for</code>:</h2>
+
+          <p class="intro">
+          Este bucle se ocupa iterando entre una secuencia de elementos, como una lista o una cadena de texto.
+          </p>
+
+       <div class="codeBox">
+lista = ["Hola!",10, 20, 30,"chau!" ]
+<code style="display: inline;">for</code> i in lista:
+    print("elemento:", i)
+          </div>
+
+<div class="consoleBox">
+elemento: Hola!
+elemento: 10
+elemento: 20
+elemento: 30
+elemento: chau!
+</div>
+
+</div>
+
+
+<div class="container">
+
+          <p class="intro">
+          Este bucle tambien suele llamarse <code>for in range()</code>, ya que usa la funcion range(inicio,fin,salto)
+          para crear una secuencia de numeros enteros.
+
+<div class="codeBox">
+<code style="display: inline;">for</code> i in range(1, 6, 2):
+    print("elemento:", i)
+          </div>
+
+<div class="consoleBox">
+elemento: 2
+elemento: 4
+</div>
+
+<p>debe consideranse que la funcion range() crea una lista de valores enteros positivos, no puede crear flotantes ni negativos enteros.</p>
+
+</div>
+
+
+      </div> <!-- FIN CONTENIDO PRINCIPAL -->
+
+
+
+    
+    </div> <!-- FIN ROW -->
+    <br><br><br>
+  </div> <!-- FIN CONTAINER-FLUID -->
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <script>
+    // === Cargar navbar y footer ===
+    include("../../../partials/navbar.html", "navbar");
+    include("../../../partials/footer.html", "footer");
+
+    // === Cargar temas desde python.json ===
+    fetch("../../../data/python.json")
+      .then(res => res.json())
+      .then(temas => {
+        const sidebar = document.getElementById("sidebar-temas");
+        temas.forEach(tema => {
+          const li = document.createElement("li");
+          li.classList.add("nav-item");
+
+          const a = document.createElement("a");
+          a.classList.add("nav-link", "text-white", "sidebar-link");
+          a.href = "../" + tema.archivo;
+          a.textContent = tema.titulo;
+
+          // Resaltar el tema actual
+          if (window.location.href.includes(tema.archivo)) {
+            a.classList.add("active", "bg-primary");
+          }
+
+          li.appendChild(a);
+          sidebar.appendChild(li);
+        });
+      })
+      .catch(err => console.error("Error cargando temas:", err));
+
+    // === Mostrar/ocultar barra lateral en móviles ===
+    document.querySelector(".toggle-sidebar").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("show");
+    });
+  </script>
+  <script>
+    window.addEventListener("load", () => {
+      const sidebar = document.getElementById("sidebar");
+      const contenido = document.getElementById("contenido");
+      if (window.innerWidth >= 768 && sidebar) {
+        contenido.style.marginLeft = sidebar.offsetWidth + "px";
+      }
+    });
+    </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

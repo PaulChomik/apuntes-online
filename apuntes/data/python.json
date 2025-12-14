@@ -1,0 +1,30 @@
+[
+  {
+  "titulo": "Operaciones básicas",
+  "archivo": "temas/operaciones.html",
+  "descripcion": "Suma, resta, división entera y módulo en Python"
+  },
+
+  {
+    "titulo": "Bucles (for, while)",
+    "archivo": "temas/bucles.html",
+    "descripcion": "Estructuras de repetición básicas"
+  },
+
+ {
+    "titulo": "Control de flujo (if, else, elif)",
+    "archivo": "temas/control_flujo.html",
+    "descripcion": "Estructruras condicionales en Python"
+  },
+
+  {
+    "titulo": "Funciones",
+    "archivo": "temas/funciones.html",
+    "descripcion": "Definición y uso de funciones"
+  },
+  {
+    "titulo": "Listas y tuplas",
+    "archivo": "temas/listas.html",
+    "descripcion": "Colecciones de datos en Python"
+  }
+]

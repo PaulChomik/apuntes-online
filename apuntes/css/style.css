@@ -1,0 +1,214 @@
+/*CUERPO */
+body{
+    font-family:Arial, sans-serif;
+    margin:0; padding:0;
+    text-align: center;
+    padding-top: 50px;/* espacio para navbar fija */
+    padding-bottom: 50px;/* espacio para footer fijo */
+}
+ 
+
+/* ====== Ajuste de superposición del contenido ====== */
+#contenido .container {
+  max-width: 900px; /* así el texto no se va tan al borde derecho */
+}
+/* para pantallas medianas y grandes */
+@media (min-width: 768px) {
+  #contenido {
+    margin-left: 220px; /* igual o un poco más del ancho real de la sidebar */
+  }
+}
+
+/* si la barra lateral tiene otro ancho (col-lg-2 ≈ 16.6%) */
+@media (min-width: 992px) {
+  #contenido {
+    margin-left: 250px;
+  }
+}
+
+.subtitulo {
+  color: #3aa9f5;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: left;
+  margin: 1.2rem 0 .75rem;
+  padding-left: .6rem;
+  border-left: 4px solid #3aa9f5;
+}
+
+.intro {
+      font-size: 1.1rem;
+      color: #333;
+      line-height: 1.6;
+      text-align: justify;         /* alinea a ambos bordes */
+      text-justify: inter-word; 
+    }
+
+.consoleBox {
+      background-color: #263630; /* gris verdoso oscuro */
+      color: #e6e6e6;
+      font-family: 'Courier New', monospace;
+      border-radius: 8px;
+      padding: 0.5rem;padding-top: 0.5rem; 
+      margin-top: 0.6rem;
+      white-space: pre-wrap;
+      text-align: left;
+      overflow-x: auto; /*scroool ahroizontal si hace falta*/
+    }
+
+.codeBox {
+      background-color: #1d2428;
+      color: #a8c4d0; /* gris azulado */
+      font-family: 'Courier New', monospace;
+      border-radius: 8px;
+      padding: 0.5rem;padding-top: 0.5rem; 
+      margin-top: 0.6rem;
+      white-space: pre-wrap;
+      text-align: left;
+    }
+
+/* === BLOQUES DE CÓDIGO === */
+.codeBox,
+.consoleBox {
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  padding-left: 40px;
+  margin-top: 0.8rem;
+  overflow-x: auto;      /* scroll horizontal si es necesario */
+  text-align: left;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  tab-size: 4;
+   white-space: pre; 
+}
+
+/* CodeBox (código fuente) */
+.codeBox {
+  background-color: #1e1e1e; /* gris oscuro tipo VSCode */
+  color: #dcdcdc;
+}
+
+/* ConsoleBox (salida por consola) */
+.consoleBox {
+  background-color: #2a2a2a;
+  color: #a9d18e; /* verde suave tipo consola */
+}
+
+
+
+.codeBox code,
+.consoleBox code {
+  display: block;
+  user-select: text;
+  white-space: pre; /* conserva formato, pero sin insertar espacios extra */
+}
+
+
+
+/* BARRA DE NAVEGACION*/
+.nanvar {
+    background:#222;
+    padding: 1em;
+}
+
+
+
+
+
+.botonera{
+    margin-top: 2em;
+}
+
+.boton {
+    display: inline-block;
+    margin: 1em;
+    padding: 1em 2em;
+    background: #007acc;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.boton:hover{
+    background: #005a99;
+}
+
+
+  .botonNavegacion {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* espacio entre botones */
+  }
+
+  .botonNavegacion a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .botonNavegacion a:hover {
+    text-decoration: underline;
+  }
+
+  /* Quitar los puntos del ul */
+  .botonNavegacion li {
+    list-style: none;
+  }
+
+  /* === SIDEBAR PERSONALIZADA === */
+.sidebar-custom {
+  background-color: #212529; /* gris oscuro tipo Bootstrap */
+  overflow-y: auto;          /* permite scroll */
+  height: calc(100vh - 56px); /* ajusta al alto de la pantalla menos navbar */
+  position: fixed;           /* fija la barra lateral */
+}
+
+.sidebar-custom {
+  background-color: #212529;
+  overflow-y: auto;
+  height: calc(100vh - 56px);
+  position: fixed;
+}
+
+.sidebar-link:hover {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+.sidebar-link.active {
+  background-color: #0d6efd;
+  color: white;
+}
+
+/* === SIDEBAR === */
+.sidebar-custom {
+  background-color: #212529;
+  overflow-y: auto;
+  height: calc(100vh - 56px);
+  position: fixed;
+  transition: transform 0.3s ease;
+}
+
+/* Ocultar sidebar por defecto en móvil */
+@media (max-width: 767.98px) {
+  .sidebar-custom {
+    transform: translateX(-100%);
+    z-index: 1040;
+  }
+  .sidebar-custom.show {
+    transform: translateX(0);
+  }
+  .toggle-sidebar {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1050;
+    background-color: #212529;
+    border: none;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+  }
+}
